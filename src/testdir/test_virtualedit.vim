@@ -577,6 +577,37 @@ func Test_virtualedit_setlocal()
   set virtualedit&
 endfunc
 
+" :set clears the local value of 'virtualedit', the global value must be used
+func Test_virtualedit_set_clears_local()
+  new
+  call setline(1, 'abc')
+
+  setlocal virtualedit=block
+  set virtualedit=onemore
+  call assert_equal('', &l:virtualedit)
+  call cursor(1, 4)
+  call assert_equal(4, col('.'))
+
+  setlocal virtualedit=block
+  let &virtualedit = 'onemore'
+  call assert_equal('', &l:virtualedit)
+  call cursor(1, 4)
+  call assert_equal(4, col('.'))
+
+  " the local value in another window is not changed
+  setlocal virtualedit=none
+  split
+  setlocal virtualedit=block
+  set virtualedit=onemore
+  wincmd p
+  call assert_equal('none', &l:virtualedit)
+  call cursor(1, 4)
+  call assert_equal(3, col('.'))
+
+  bwipe!
+  set virtualedit&
+endfunc
+
 func Test_virtualedit_mouse()
   let save_mouse = &mouse
   set mouse=a

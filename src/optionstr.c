@@ -5276,9 +5276,19 @@ did_set_virtualedit(optset_T *args)
 	*flags = 0;
     else
     {
+	int	changed;
+
 	if (opt_strings_flags(ve, p_ve_values, flags, TRUE) != OK)
 	    return e_invalid_argument;
-	else if (STRCMP(ve, args->os_oldval.string) != 0)
+	changed = STRCMP(ve, args->os_oldval.string) != 0;
+	if ((args->os_flags & (OPT_LOCAL | OPT_GLOBAL)) == 0
+						     && curwin->w_ve_flags != 0)
+	{
+	    // ":set ve=" also clears the local value: use the global value
+	    curwin->w_ve_flags = 0;
+	    changed = TRUE;
+	}
+	if (changed)
 	{
 	    // Recompute cursor position in case the new 've' setting
 	    // changes something.
