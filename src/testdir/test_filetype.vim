@@ -1174,6 +1174,10 @@ def s:GetScriptChecks(): dict<list<list<string>>>
     bpftrace:  [['#!/path/bpftrace']],
     vim:    [['#!/path/vim']],
     ed:     [['#!/usr/bin/ed -f']],
+    xxd:    [['0000000: 6162 6364 6566 6768 696a 6b6c 6d6e 6f70  abcdefghijklmnop'],
+            ['00000000: 7f45 4c46 0201 0100 0000 0000 0000 0000  .ELF............'],
+            ['00000000: 7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00  .ELF............'],
+            ['100000000: 6162 6364 6566 6768 696a 6b6c 6d6e 6f70  abcdefghijklmnop']],
   }
 enddef
 
